@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C++ — Cyber Vortex</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0c0f;
+    --surface: #10141a;
+    --border: #1e2530;
+    --green: #00ff88;
+    --green-dim: #00ff8822;
+    --green-mid: #00ff8844;
+    --text: #c8d8e8;
+    --muted: #5a6a7a;
+    --white: #eaf2ff;
+    --tag-bg: #0d1f14;
+    --tag-border: #00ff8833;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Cairo', sans-serif;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 60px 24px 40px;
+    max-width: 860px;
+    margin: 0 auto;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 36px;
+  }
+
+  .brand-icon {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    color: var(--green);
+    background: var(--green-dim);
+    border: 1px solid var(--tag-border);
+    padding: 4px 10px;
+    border-radius: 4px;
+    letter-spacing: 1px;
+  }
+
+  .brand-name {
+    font-size: 13px;
+    color: var(--muted);
+    font-family: 'IBM Plex Mono', monospace;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .hero h1 {
+    font-size: clamp(32px, 6vw, 52px);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.15;
+    margin-bottom: 14px;
+  }
+
+  .hero h1 span {
+    color: var(--green);
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  .hero p {
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 480px;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 24px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+  }
+
+  .meta-item {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--green);
+    letter-spacing: 1px;
+  }
+
+  .meta-item span { color: var(--muted); }
+
+  /* ── NAV TABS ── */
+  .nav-tabs {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+
+  .tabs-inner {
+    display: flex;
+    gap: 0;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .tab {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    padding: 14px 18px;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: color .2s, border-color .2s;
+    background: none;
+    border-left: none;
+    border-right: none;
+    border-top: none;
+    text-decoration: none;
+    display: block;
+  }
+
+  .tab:hover { color: var(--text); }
+  .tab.active { color: var(--green); border-bottom-color: var(--green); }
+
+  /* ── MAIN LAYOUT ── */
+  .main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  /* ── SECTION ── */
+  .section { display: none; }
+  .section.active { display: block; }
+
+  .section-title {
+    font-size: 11px;
+    font-family: 'IBM Plex Mono', monospace;
+    color: var(--green);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .section-heading {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* ── CARDS ── */
+  .cards { display: grid; gap: 16px; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 22px 24px;
+    transition: border-color .2s;
+  }
+
+  .card:hover { border-color: var(--green-mid); }
+
+  .card-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 12px;
+  }
+
+  .card-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--green);
+    background: var(--green-dim);
+    border: 1px solid var(--tag-border);
+    padding: 2px 8px;
+    border-radius: 3px;
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+
+  .card h3 {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+
+  .card p {
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.75;
+  }
+
+  /* ── CODE BLOCK ── */
+  .code-block {
+    background: #07090c;
+    border: 1px solid var(--border);
+    border-right: 3px solid var(--green);
+    border-radius: 6px;
+    padding: 16px 18px;
+    margin-top: 14px;
+    overflow-x: auto;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    line-height: 1.8;
+    color: #a8c0d8;
+  }
+
+  .code-block .kw { color: #7ec8e3; }
+  .code-block .fn { color: var(--green); }
+  .code-block .str { color: #f4a261; }
+  .code-block .cm { color: #3a4a5a; }
+  .code-block .num { color: #e76f51; }
+  .code-block .tp { color: #c77dff; }
+
+  /* ── TAGS ── */
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--green);
+    background: var(--tag-bg);
+    border: 1px solid var(--tag-border);
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+
+  /* ── ERROR CARD ── */
+  .error-card {
+    background: var(--surface);
+    border: 1px solid #2a1515;
+    border-right: 3px solid #ff4444;
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin-bottom: 14px;
+  }
+
+  .error-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: #ff6666;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+  }
+
+  .error-card h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .error-card p { font-size: 14px; color: var(--text); }
+
+  .fix-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--green);
+    margin-top: 14px;
+    margin-bottom: 6px;
+    letter-spacing: 1px;
+  }
+
+  /* ── CONCEPT GRID ── */
+  .concept-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .concept-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 20px;
+  }
+
+  .concept-item h4 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--green);
+    margin-bottom: 8px;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  .concept-item p { font-size: 13px; color: var(--text); }
+
+  /* ── ROADMAP ── */
+  .roadmap { display: grid; gap: 0; }
+
+  .roadmap-step {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 20px;
+    position: relative;
+  }
+
+  .step-line {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .step-dot {
+    width: 36px;
+    height: 36px;
+    background: var(--green-dim);
+    border: 2px solid var(--green);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--green);
+    flex-shrink: 0;
+  }
+
+  .step-connector {
+    width: 2px;
+    flex: 1;
+    background: var(--border);
+    margin: 4px 0;
+    min-height: 30px;
+  }
+
+  .roadmap-step:last-child .step-connector { display: none; }
+
+  .step-content {
+    padding-bottom: 28px;
+  }
+
+  .step-content h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 6px;
+    margin-top: 6px;
+  }
+
+  .step-content p { font-size: 14px; color: var(--text); }
+
+  .step-topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+
+  .step-topic {
+    font-size: 12px;
+    color: var(--muted);
+    background: #0d1015;
+    border: 1px solid var(--border);
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    border-top: 1px solid var(--border);
+    padding: 32px 24px;
+    max-width: 860px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: gap;
+    gap: 16px;
+  }
+
+  .footer-brand {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .footer-brand span { color: var(--green); }
+
+  .wa-link {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--green);
+    text-decoration: none;
+    background: var(--green-dim);
+    border: 1px solid var(--tag-border);
+    padding: 8px 16px;
+    border-radius: 6px;
+    transition: background .2s;
+  }
+  .wa-link:hover { background: var(--green-mid); }
+
+  @media (max-width: 520px) {
+    .hero h1 { font-size: 28px; }
+    .concept-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="brand">
+    <div class="brand-icon">&lt;/&gt;</div>
+    <div class="brand-name">CYBER VORTEX</div>
+  </div>
+  <h1>مرجع <span>C++</span><br>للطالب الجزائري</h1>
+  <p>ملخصات، مفاهيم، أخطاء شائعة — كل ما تحتاجه في مكان واحد</p>
+  <div class="hero-meta">
+    <div class="meta-item">07 <span>مواضيع</span></div>
+    <div class="meta-item">C++17 <span>المعيار</span></div>
+    <div class="meta-item">@cyber_vortex_dz <span>Threads</span></div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav-tabs">
+  <div class="tabs-inner">
+    <a class="tab active" onclick="showSection('basics', this)">الأساسيات</a>
+    <a class="tab" onclick="showSection('oop', this)">OOP</a>
+    <a class="tab" onclick="showSection('memory', this)">الذاكرة</a>
+    <a class="tab" onclick="showSection('stl', this)">STL</a>
+    <a class="tab" onclick="showSection('errors', this)">أخطاء شائعة</a>
+    <a class="tab" onclick="showSection('roadmap', this)">خارطة التعلم</a>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- BASICS -->
+  <div class="section active" id="basics">
+    <div class="section-title">// 01</div>
+    <h2 class="section-heading">الأساسيات</h2>
+    <div class="cards">
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-num">01</span>
+          <div>
+            <h3>أنواع البيانات</h3>
+            <p>كل متغير في C++ له نوع محدد يحدد حجمه في الذاكرة وما يمكن تخزينه فيه.</p>
+          </div>
+        </div>
+        <div class="code-block">
+<span class="tp">int</span>    age  = <span class="num">21</span>;        <span class="cm">// 4 bytes — أعداد صحيحة</span>
+<span class="tp">double</span> gpa  = <span class="num">15.75</span>;    <span class="cm">// 8 bytes — أعداد عشرية</span>
+<span class="tp">char</span>   grade = <span class="str">'A'</span>;    <span class="cm">// 1 byte  — حرف واحد</span>
+<span class="tp">bool</span>   pass  = <span class="kw">true</span>;   <span class="cm">// 1 byte  — صح أو خطأ</span>
+<span class="tp">string</span> name  = <span class="str">"Youssef"</span>; <span class="cm">// نص</span></div>
+        <div class="tags">
+          <span class="tag">int</span>
+          <span class="tag">double</span>
+          <span class="tag">char</span>
+          <span class="tag">bool</span>
+          <span class="tag">string</span>
+          <span class="tag">long long</span>
+          <span class="tag">float</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-num">02</span>
+          <div>
+            <h3>هياكل التحكم</h3>
+            <p>توجّه تدفق البرنامج بناءً على شروط أو تكرار.</p>
+          </div>
+        </div>
+        <div class="code-block">
+<span class="cm">// if / else</span>
+<span class="kw">if</span> (score >= <span class="num">10</span>) {
+    cout &lt;&lt; <span class="str">"ناجح"</span>;
+} <span class="kw">else</span> {
+    cout &lt;&lt; <span class="str">"راسب"</span>;
+}
+
+<span class="cm">// for loop</span>
+<span class="kw">for</span> (<span class="tp">int</span> i = <span class="num">0</span>; i &lt; <span class="num">5</span>; i++) {
+    cout &lt;&lt; i &lt;&lt; <span class="str">" "</span>;
+}
+
+<span class="cm">// while loop</span>
+<span class="kw">while</span> (n > <span class="num">0</span>) { n--; }</div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-num">03</span>
+          <div>
+            <h3>الدوال Functions</h3>
+            <p>كتلة كود قابلة لإعادة الاستخدام. تأخذ مدخلات وتُرجع ناتجاً.</p>
+          </div>
+        </div>
+        <div class="code-block">
+<span class="cm">// تعريف الدالة</span>
+<span class="tp">int</span> <span class="fn">add</span>(<span class="tp">int</span> a, <span class="tp">int</span> b) {
+    <span class="kw">return</span> a + b;
+}
+
+<span class="cm">// استدعاؤها</span>
+<span class="tp">int</span> result = <span class="fn">add</span>(<span class="num">3</span>, <span class="num">7</span>); <span class="cm">// result = 10</span>
+
+<span class="cm">// دالة بدون إرجاع</span>
+<span class="tp">void</span> <span class="fn">greet</span>(<span class="tp">string</span> name) {
+    cout &lt;&lt; <span class="str">"مرحبا "</span> &lt;&lt; name;
+}</div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-num">04</span>
+          <div>
+            <h3>المصفوفات Arrays</h3>
+            <p>تخزين مجموعة من القيم من نفس النوع في متغير واحد.</p>
+          </div>
+        </div>
+        <div class="code-block">
+<span class="tp">int</span> grades[<span class="num">5</span>] = {<span class="num">14</span>, <span class="num">16</span>, <span class="num">12</span>, <span class="num">18</span>, <span class="num">15</span>};
+
+<span class="cm">// الوصول للعناصر (يبدأ من 0)</span>
+cout &lt;&lt; grades[<span class="num">0</span>]; <span class="cm">// 14</span>
+cout &lt;&lt; grades[<span class="num">4</span>]; <span class="cm">// 15</span>
+
+<span class="cm">// تكرار على مصفوفة</span>
+<span class="kw">for</span> (<span class="tp">int</span> i = <span class="num">0</span>; i &lt; <span class="num">5</span>; i++) {
+    cout &lt;&lt; grades[i] &lt;&lt; <span class="str">" "</span>;
+}</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- OOP -->
+  <div class="section" id="oop">
+    <div class="section-title">// 02</div>
+    <h2 class="section-heading">البرمجة الكائنية — OOP</h2>
+    <div class="concept-grid">
+      <div class="concept-item">
+        <h4>Encapsulation</h4>
+        <p>إخفاء البيانات داخل الكلاس وتقييد الوصول إليها عبر دوال فقط.</p>
+      </div>
+      <div class="concept-item">
+        <h4>Inheritance</h4>
+        <p>كلاس يرث خصائص ودوال كلاس آخر لتجنب تكرار الكود.</p>
+      </div>
+      <div class="concept-item">
+        <h4>Polymorphism</h4>
+        <p>نفس الدالة تتصرف بطريقة مختلفة حسب الكائن الذي يستدعيها.</p>
+      </div>
+      <div class="concept-item">
+        <h4>Abstraction</h4>
+        <p>إخفاء التفاصيل الداخلية وإظهار الواجهة فقط للمستخدم.</p>
+      </div>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-num">class</span>
+          <div><h3>تعريف كلاس كامل</h3></div>
+        </div>
+        <div class="code-block">
+<span class="kw">class</span> <span class="tp">Student</span> {
+<span class="kw">private</span>:
+    <span class="tp">string</span> name;
+    <span class="tp">double</span> gpa;
+
+<span class="kw">public</span>:
+    <span class="cm">// Constructor</span>
+    <span class="fn">Student</span>(<span class="tp">string</span> n, <span class="tp">double</span> g) {
+        name = n; gpa = g;
+    }
+
+    <span class="cm">// Getter</span>
+    <span class="tp">string</span> <span class="fn">getName</span>() { <span class="kw">return</span> name; }
+
+    <span class="cm">// Method</span>
+    <span class="tp">void</span> <span class="fn">print</span>() {
+        cout &lt;&lt; name &lt;&lt; <span class="str">" — "</span> &lt;&lt; gpa;
+    }
+};
+
+<span class="cm">// استخدام</span>
+<span class="tp">Student</span> s(<span class="str">"Youssef"</span>, <span class="num">15.5</span>);
+s.<span class="fn">print</span>();</div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-num">inherit</span>
+          <div><h3>الوراثة Inheritance</h3></div>
+        </div>
+        <div class="code-block">
+<span class="kw">class</span> <span class="tp">Animal</span> {
+<span class="kw">public</span>:
+    <span class="tp">void</span> <span class="fn">eat</span>() { cout &lt;&lt; <span class="str">"يأكل"</span>; }
+};
+
+<span class="kw">class</span> <span class="tp">Dog</span> : <span class="kw">public</span> <span class="tp">Animal</span> {
+<span class="kw">public</span>:
+    <span class="tp">void</span> <span class="fn">bark</span>() { cout &lt;&lt; <span class="str">"ينبح"</span>; }
+};
+
+<span class="tp">Dog</span> d;
+d.<span class="fn">eat</span>();  <span class="cm">// من Animal</span>
+d.<span class="fn">bark</span>(); <span class="cm">// من Dog</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MEMORY -->
+  <div class="section" id="memory">
+    <div class="section-title">// 03</div>
+    <h2 class="section-heading">إدارة الذاكرة</h2>
+    <div class="cards">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-num">ptr</span>
+          <div>
+            <h3>المؤشرات Pointers</h3>
+            <p>متغير يخزّن عنوان متغير آخر في الذاكرة.</p>
+          </div>
+        </div>
+        <div class="code-block">
+<span class="tp">int</span> x = <span class="num">10</span>;
+<span class="tp">int</span>* ptr = &x;   <span class="cm">// ptr يخزن عنوان x</span>
+
+cout &lt;&lt; x;    <span class="cm">// 10   — القيمة</span>
+cout &lt;&lt; &x;   <span class="cm">// 0x.. — العنوان</span>
+cout &lt;&lt; ptr;  <span class="cm">// 0x.. — نفس العنوان</span>
+cout &lt;&lt; *ptr; <span class="cm">// 10   — القيمة عبر المؤشر</span>
+
+<span class="cm">// تعديل القيمة عبر المؤشر</span>
+*ptr = <span class="num">20</span>;
+cout &lt;&lt; x; <span class="cm">// 20</span></div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-num">ref</span>
+          <div>
+            <h3>المراجع References</h3>
+            <p>اسم بديل لمتغير موجود — أبسط من المؤشر وأكثر أماناً.</p>
+          </div>
+        </div>
+        <div class="code-block">
+<span class="tp">int</span> x = <span class="num">10</span>;
+<span class="tp">int</span>& ref = x;  <span class="cm">// ref هو x تماماً</span>
+
+ref = <span class="num">50</span>;
+cout &lt;&lt; x; <span class="cm">// 50</span>
+
+<span class="cm">// الاستخدام الأكثر شيوعاً: في الدوال</span>
+<span class="tp">void</span> <span class="fn">doubleIt</span>(<span class="tp">int</span>& n) {
+    n *= <span class="num">2</span>; <span class="cm">// يعدل القيمة الأصلية</span>
+}</div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-num">heap</span>
+          <div>
+            <h3>الذاكرة الديناميكية</h3>
+            <p>تخصيص الذاكرة أثناء التشغيل باستخدام new و delete.</p>
+          </div>
+        </div>
+        <div class="code-block">
+<span class="cm">// تخصيص</span>
+<span class="tp">int</span>* p = <span class="kw">new</span> <span class="tp">int</span>(<span class="num">42</span>);
+cout &lt;&lt; *p; <span class="cm">// 42</span>
+
+<span class="cm">// تحرير (ضروري!)</span>
+<span class="kw">delete</span> p;
+p = <span class="kw">nullptr</span>; <span class="cm">// عادة جيدة</span>
+
+<span class="cm">// مصفوفة ديناميكية</span>
+<span class="tp">int</span>* arr = <span class="kw">new</span> <span class="tp">int</span>[<span class="num">10</span>];
+<span class="kw">delete</span>[] arr; <span class="cm">// لا تنسى []</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STL -->
+  <div class="section" id="stl">
+    <div class="section-title">// 04</div>
+    <h2 class="section-heading">المكتبة القياسية — STL</h2>
+    <div class="cards">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-num">vector</span>
+          <div>
+            <h3>vector — مصفوفة ديناميكية</h3>
+            <p>مصفوفة تكبر وتصغر تلقائياً. البديل الأفضل للمصفوفات العادية.</p>
+          </div>
+        </div>
+        <div class="code-block">
+#<span class="kw">include</span> <span class="str">&lt;vector&gt;</span>
+
+vector&lt;<span class="tp">int</span>&gt; v = {<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>};
+v.<span class="fn">push_back</span>(<span class="num">4</span>);    <span class="cm">// إضافة في النهاية</span>
+v.<span class="fn">pop_back</span>();     <span class="cm">// حذف من النهاية</span>
+v.<span class="fn">size</span>();         <span class="cm">// عدد العناصر</span>
+
+<span class="cm">// تكرار</span>
+<span class="kw">for</span> (<span class="tp">int</span> x : v) cout &lt;&lt; x &lt;&lt; <span class="str">" "</span>;</div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-num">map</span>
+          <div>
+            <h3>map — قاموس مفتاح/قيمة</h3>
+            <p>يربط كل مفتاح بقيمة، مرتبة تلقائياً.</p>
+          </div>
+        </div>
+        <div class="code-block">
+#<span class="kw">include</span> <span class="str">&lt;map&gt;</span>
+
+map&lt;<span class="tp">string</span>, <span class="tp">int</span>&gt; scores;
+scores[<span class="str">"Youssef"</span>] = <span class="num">18</span>;
+scores[<span class="str">"Ahmed"</span>]   = <span class="num">15</span>;
+
+cout &lt;&lt; scores[<span class="str">"Youssef"</span>]; <span class="cm">// 18</span>
+
+<span class="kw">for</span> (<span class="kw">auto</span>& p : scores) {
+    cout &lt;&lt; p.first &lt;&lt; <span class="str">": "</span> &lt;&lt; p.second;
+}</div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-num">algo</span>
+          <div>
+            <h3>خوارزميات &lt;algorithm&gt;</h3>
+            <p>دوال جاهزة للترتيب والبحث والمعالجة.</p>
+          </div>
+        </div>
+        <div class="code-block">
+#<span class="kw">include</span> <span class="str">&lt;algorithm&gt;</span>
+
+vector&lt;<span class="tp">int</span>&gt; v = {<span class="num">5</span>, <span class="num">2</span>, <span class="num">8</span>, <span class="num">1</span>};
+
+<span class="fn">sort</span>(v.<span class="fn">begin</span>(), v.<span class="fn">end</span>());       <span class="cm">// ترتيب تصاعدي</span>
+<span class="fn">reverse</span>(v.<span class="fn">begin</span>(), v.<span class="fn">end</span>());    <span class="cm">// عكس</span>
+<span class="fn">find</span>(v.<span class="fn">begin</span>(), v.<span class="fn">end</span>(), <span class="num">8</span>);   <span class="cm">// بحث</span>
+<span class="fn">max_element</span>(v.<span class="fn">begin</span>(), v.<span class="fn">end</span>()); <span class="cm">// أكبر قيمة</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ERRORS -->
+  <div class="section" id="errors">
+    <div class="section-title">// 05</div>
+    <h2 class="section-heading">أخطاء شائعة يقع فيها الطلاب</h2>
+
+    <div class="error-card">
+      <div class="error-label">❌ خطأ #01 — Segmentation Fault</div>
+      <h3>الوصول لمؤشر غير مُهيّأ</h3>
+      <p>استخدام مؤشر لا يشير لأي عنوان حقيقي في الذاكرة.</p>
+      <div class="code-block">
+<span class="tp">int</span>* p; <span class="cm">// ❌ غير مُهيّأ</span>
+*p = <span class="num">5</span>;  <span class="cm">// crash!</span></div>
+      <div class="fix-label">✅ الحل</div>
+      <div class="code-block">
+<span class="tp">int</span>* p = <span class="kw">nullptr</span>;   <span class="cm">// دائماً هيّئ</span>
+<span class="tp">int</span> x = <span class="num">5</span>;
+p = &x;              <span class="cm">// أو وجّهه لمتغير حقيقي</span></div>
+    </div>
+
+    <div class="error-card">
+      <div class="error-label">❌ خطأ #02 — Memory Leak</div>
+      <h3>نسيان delete بعد new</h3>
+      <p>الذاكرة المخصصة لا تُحرَّر، يتراكم الاستهلاك حتى البرنامج يتوقف.</p>
+      <div class="code-block">
+<span class="tp">int</span>* p = <span class="kw">new</span> <span class="tp">int</span>(<span class="num">10</span>);
+<span class="cm">// ❌ لا يوجد delete — memory leak</span></div>
+      <div class="fix-label">✅ الحل</div>
+      <div class="code-block">
+<span class="tp">int</span>* p = <span class="kw">new</span> <span class="tp">int</span>(<span class="num">10</span>);
+<span class="cm">// ... استخدمه</span>
+<span class="kw">delete</span> p;
+p = <span class="kw">nullptr</span>; <span class="cm">// ✅</span></div>
+    </div>
+
+    <div class="error-card">
+      <div class="error-label">❌ خطأ #03 — Array Out of Bounds</div>
+      <h3>الوصول لعنصر خارج حدود المصفوفة</h3>
+      <p>C++ لا تتحقق من الحدود تلقائياً — النتيجة سلوك غير متوقع.</p>
+      <div class="code-block">
+<span class="tp">int</span> arr[<span class="num">3</span>] = {<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>};
+cout &lt;&lt; arr[<span class="num">5</span>]; <span class="cm">// ❌ خارج الحدود!</span></div>
+      <div class="fix-label">✅ الحل</div>
+      <div class="code-block">
+<span class="kw">for</span> (<span class="tp">int</span> i = <span class="num">0</span>; i &lt; <span class="num">3</span>; i++) { <span class="cm">// تحقق من الحدود دائماً</span>
+    cout &lt;&lt; arr[i];
+}
+<span class="cm">// أو استخدم vector مع .at() للتحقق التلقائي</span></div>
+    </div>
+
+    <div class="error-card">
+      <div class="error-label">❌ خطأ #04 — = بدل ==</div>
+      <h3>الإسناد في شرط if</h3>
+      <p>خطأ كلاسيكي يضيع ساعات في البحث عنه.</p>
+      <div class="code-block">
+<span class="kw">if</span> (x = <span class="num">5</span>)  <span class="cm">// ❌ إسناد — دائماً true</span>
+<span class="kw">if</span> (x == <span class="num">5</span>) <span class="cm">// ✅ مقارنة</span></div>
+    </div>
+
+    <div class="error-card">
+      <div class="error-label">❌ خطأ #05 — Infinite Loop</div>
+      <h3>حلقة لا تتوقف</h3>
+      <p>شرط التوقف خاطئ أو الكاونتر لا يُحدَّث.</p>
+      <div class="code-block">
+<span class="tp">int</span> i = <span class="num">0</span>;
+<span class="kw">while</span> (i &lt; <span class="num">10</span>) {
+    cout &lt;&lt; i; <span class="cm">// ❌ ناسي i++</span>
+}</div>
+      <div class="fix-label">✅ الحل</div>
+      <div class="code-block">
+<span class="kw">while</span> (i &lt; <span class="num">10</span>) {
+    cout &lt;&lt; i;
+    i++; <span class="cm">// ✅</span>
+}</div>
+    </div>
+
+  </div>
+
+  <!-- ROADMAP -->
+  <div class="section" id="roadmap">
+    <div class="section-title">// 06</div>
+    <h2 class="section-heading">خارطة تعلم C++ — من صفر لـ TP</h2>
+    <div class="roadmap">
+
+      <div class="roadmap-step">
+        <div class="step-line">
+          <div class="step-dot">1</div>
+          <div class="step-connector"></div>
+        </div>
+        <div class="step-content">
+          <h3>الأساسيات</h3>
+          <p>أول شهر — الأساس الذي يُبنى عليه كل شيء</p>
+          <div class="step-topics">
+            <span class="step-topic">أنواع البيانات</span>
+            <span class="step-topic">المدخلات والمخرجات</span>
+            <span class="step-topic">الشروط</span>
+            <span class="step-topic">الحلقات</span>
+            <span class="step-topic">الدوال</span>
+            <span class="step-topic">المصفوفات</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="roadmap-step">
+        <div class="step-line">
+          <div class="step-dot">2</div>
+          <div class="step-connector"></div>
+        </div>
+        <div class="step-content">
+          <h3>المؤشرات والذاكرة</h3>
+          <p>الفارق بين مبرمج مبتدئ ومتوسط</p>
+          <div class="step-topics">
+            <span class="step-topic">Pointers</span>
+            <span class="step-topic">References</span>
+            <span class="step-topic">Stack vs Heap</span>
+            <span class="step-topic">new / delete</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="roadmap-step">
+        <div class="step-line">
+          <div class="step-dot">3</div>
+          <div class="step-connector"></div>
+        </div>
+        <div class="step-content">
+          <h3>البرمجة الكائنية OOP</h3>
+          <p>أهم مرحلة لطلاب الجامعة — 80% من الامتحانات منها</p>
+          <div class="step-topics">
+            <span class="step-topic">Classes</span>
+            <span class="step-topic">Constructors</span>
+            <span class="step-topic">Inheritance</span>
+            <span class="step-topic">Polymorphism</span>
+            <span class="step-topic">virtual</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="roadmap-step">
+        <div class="step-line">
+          <div class="step-dot">4</div>
+          <div class="step-connector"></div>
+        </div>
+        <div class="step-content">
+          <h3>STL — المكتبة القياسية</h3>
+          <p>أدوات جاهزة توفر عليك كتابة الكود من الصفر</p>
+          <div class="step-topics">
+            <span class="step-topic">vector</span>
+            <span class="step-topic">map</span>
+            <span class="step-topic">set</span>
+            <span class="step-topic">stack</span>
+            <span class="step-topic">queue</span>
+            <span class="step-topic">algorithm</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="roadmap-step">
+        <div class="step-line">
+          <div class="step-dot">5</div>
+          <div class="step-connector"></div>
+        </div>
+        <div class="step-content">
+          <h3>مواضيع متقدمة</h3>
+          <p>للتميز والمقابلات التقنية</p>
+          <div class="step-topics">
+            <span class="step-topic">Templates</span>
+            <span class="step-topic">Exception Handling</span>
+            <span class="step-topic">File I/O</span>
+            <span class="step-topic">Smart Pointers</span>
+            <span class="step-topic">Lambda</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-brand">
+    <span>&lt;/&gt;</span> Cyber Vortex — @cyber_vortex_dz
+  </div>
+  <a class="wa-link" href="https://wa.me/0662863133">واتساب للأسئلة ↗</a>
+</footer>
+
+<script>
+  function showSection(id, el) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    el.classList.add('active');
+  }
+</script>
+</body>
+</html>
